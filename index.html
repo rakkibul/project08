@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halcyon — Motion & Image Studio</title>
+  <meta name="description" content="Halcyon is a creative studio for motion, music and culture. Art direction, music videos, brand films and 3D." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 17a12 12 0 0 1 24 0z' fill='%23FF4A1C'/%3E%3Crect x='2' y='20' width='28' height='2.6' fill='%230B0B0C'/%3E%3Crect x='7' y='24.6' width='18' height='2.6' fill='%230B0B0C'/%3E%3Crect x='12' y='29.2' width='8' height='2.6' fill='%230B0B0C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER -->
+  <div class="preloader" aria-hidden="true">
+    <span class="preloader__dot"></span>
+    <span class="preloader__count">0%</span>
+    <span class="preloader__label">HALCYON — LOADING THE REEL</span>
+  </div>
+
+  <!-- FIXED 3D WORLD (hero window + gallery) -->
+  <canvas class="world" aria-hidden="true"></canvas>
+
+  <!-- HERO UI (fixed, hides once you start scrolling) -->
+  <div class="hero-ui">
+    <p class="hero__side hero__side--l">(01)<br />Studio for motion,<br />music &amp; culture<br />— est. 2019</p>
+    <p class="hero__side hero__side--r">23.81°N<br />90.41°E<br />Dhaka, Bangladesh</p>
+    <h1 class="hero__title" data-split>We shape motion, sound<br />&amp; image for the restless.</h1>
+    <div class="hero__scroll">
+      <span class="hero__scroll-line"></span>
+      <span>Scroll<br />to dive</span>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#top" class="logo" data-scroll-to aria-label="Halcyon home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 17a12 12 0 0 1 24 0z" fill="currentColor" />
+        <rect x="2" y="20" width="28" height="2.6" fill="currentColor" />
+        <rect x="7" y="24.6" width="18" height="2.6" fill="currentColor" />
+        <rect x="12" y="29.2" width="8" height="2.6" fill="currentColor" />
+      </svg>
+      <span>HALCYON</span>
+    </a>
+    <nav class="nav">
+      <a href="#work" data-scroll-to>Work</a>
+      <a href="#studio" data-scroll-to>Studio</a>
+      <a href="#contact" data-scroll-to>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO: overlay with a mark-shaped window into the 3D world -->
+    <section class="hero" id="top"></section>
+
+    <!-- GALLERY: scroll flies the camera through the floating media -->
+    <section class="mosaic" aria-label="Showreel stills"></section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <h2 data-split>Selected<br />work</h2>
+        <div class="work__count"><span>(08)</span><span>2025 — 2026</span></div>
+      </div>
+      <div class="work__grid"></div>
+      <div class="work__list"></div>
+    </section>
+
+    <div class="view-toggle" role="group" aria-label="Project view">
+      <span class="view-toggle__pill"></span>
+      <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <div class="list-preview" aria-hidden="true"><img alt="" /></div>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Now booking projects for 2027">
+      <div class="marquee__track"></div>
+    </div>
+
+    <!-- STATEMENT -->
+    <section class="statement">
+      <span class="label">(03) How we work</span>
+      <p class="statement__text" data-split>We start by listening — to the song, the brand, the people behind it. Then we write it, shoot it and grade it in-house, so the idea survives every hand-off.</p>
+    </section>
+
+    <!-- BEHIND THE SCENES -->
+    <section class="bts" id="studio">
+      <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <svg class="lines" aria-hidden="true"></svg>
+      <div class="bts__bar">
+        <span class="label">(04) On set</span>
+        <span class="bts__progress"><i></i></span>
+        <span class="label">Drag your scroll →</span>
+      </div>
+      <div class="bts__strip">
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-1/700/930" alt="Camera crew on location" loading="lazy" /><figcaption>Set 04 — Sylhet hills, 05:40</figcaption></figure>
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-2/700/930" alt="Grading suite" loading="lazy" /><figcaption>Grade suite — Dhaka</figcaption></figure>
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-3/700/930" alt="Rooftop rig" loading="lazy" /><figcaption>Rooftop rig — Chattogram</figcaption></figure>
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-4/700/930" alt="Rain unit" loading="lazy" /><figcaption>Rain unit — Cox's Bazar</figcaption></figure>
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-5/700/930" alt="Night shoot" loading="lazy" /><figcaption>Night shoot — Lisbon</figcaption></figure>
+        <figure class="bts__item"><img src="https://picsum.photos/seed/hlc-bts-6/700/930" alt="Cold weather shoot" loading="lazy" /><figcaption>−8°C — Reykjavík</figcaption></figure>
+      </div>
+      <h2 class="bts__title" data-split>Our best frames happen at 5 a.m., in the rain, on the third take.</h2>
+    </section>
+
+    <!-- INFO GRID -->
+    <section class="info">
+      <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="info__grid">
+        <div class="box box--label">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <span class="label">(05) Capabilities</span>
+          <p class="box__lead">Small core team. Big, flexible crew. One obsessive standard.</p>
+        </div>
+        <div class="box box--services">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <span class="label">What we make</span>
+          <ul class="box__list">
+            <li>Music videos</li><li>Brand films</li><li>Visualisers &amp; live</li><li>Motion &amp; 3D</li><li>Colour &amp; finishing</li>
+          </ul>
+        </div>
+        <div class="box box--clients">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <span class="label">Recent clients</span>
+          <ul class="box__list">
+            <li>Solace Records</li><li>Atelier Nové</li><li>Kiln Audio</li><li>Fjell Outerwear</li><li>Lune Parfums</li><li>Orbit FM</li><li>Monsoon Label</li><li>Parallel Coffee</li>
+          </ul>
+        </div>
+        <div class="box box--stats">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <span class="label">By the numbers</span>
+          <div class="stat"><b data-count="140">0</b><sup>+</sup><span>Films delivered</span></div>
+          <div class="stat"><b data-count="32">0</b><span>Cities filmed</span></div>
+          <div class="stat"><b data-count="11">0</b><span>Awards &amp; mentions</span></div>
+        </div>
+        <div class="box box--people">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <span class="label">How a project runs</span>
+          <ol class="box__steps">
+            <li><b>01</b><span><strong>Listen.</strong> A call to hear the song, the brief and the budget.</span></li>
+            <li><b>02</b><span><strong>Treatment.</strong> Moodboard, script and a fixed quote within 5 days.</span></li>
+            <li><b>03</b><span><strong>Shoot.</strong> Our crew, your artists — one to four shoot days.</span></li>
+            <li><b>04</b><span><strong>Finish.</strong> Edit, grade and delivery in every format you need.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="grid-lines grid-lines--dark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <canvas class="footer__gl"></canvas>
+      <span class="footer__side footer__side--l">Replies within 24h</span>
+      <span class="footer__side footer__side--r">Dhaka · GMT+6</span>
+      <div class="footer__cta">
+        <h2 data-split>Got a restless idea?</h2>
+        <a href="mailto:hello@halcyon.studio" class="footer__link" data-copy="hello@halcyon.studio" data-cursor="COPY">Start a project ↗</a>
+      </div>
+      <span class="footer__hint">← Drag to spin →</span>
+      <div class="footer__bottom">
+        <span>© Halcyon 2026</span>
+        <span class="footer__socials"><a href="#" data-cursor="OPEN">Instagram</a><a href="#" data-cursor="OPEN">Vimeo</a><a href="#" data-cursor="OPEN">Behance</a></span>
+        <span>Dhaka <b class="footer__clock">--:--:--</b></span>
+        <a href="#top" data-scroll-to>Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <div class="lightbox__frame"><img alt="" /></div>
+    <div class="lightbox__meta">
+      <span class="lightbox__index"></span>
+      <h3 class="lightbox__title"></h3>
+      <span class="lightbox__client"></span>
+    </div>
+    <button type="button" class="lightbox__close" data-cursor="CLOSE">Close ✕</button>
+  </div>
+
+  <div class="toast" aria-live="polite">Email copied</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

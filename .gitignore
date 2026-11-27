@@ -1,0 +1,15 @@
+
+# promo video tooling
+video/tools/node_modules/
+video/tools/work/
+
+# videos over GitHub's 100 MB limit (kept locally)
+video/halcyon-promo.mp4
+video/halcyon-promo-vertical.mp4
+video/halcyon-walkthrough.mp4
+video/halcyon-walkthrough-vertical.mp4
+
+# local-only files
+.claude/
+nul
+video/tools/*.log

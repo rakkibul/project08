@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Swarm frame</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* 1080x1920 backdrop for the swarm video: green grid + a dark browser window.
+     ?mode=mask renders the rounded-corner alpha mask for the 1040x1100 page area. */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#0A0E0C; font-family:Inter, system-ui, sans-serif; }
+  .grid { position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(70,170,105,.30) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(70,170,105,.30) 1px, transparent 1px);
+    background-size:72px 72px; background-position:-12px -20px; }
+  .vignette { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0,0,0,.55) 100%); }
+  .handle { position:absolute; right:26px; top:290px; color:rgba(236,234,228,.55); font:500 22px 'IBM Plex Mono', monospace; letter-spacing:.02em; }
+  .win { position:absolute; left:20px; top:330px; width:1040px; height:1184px; border-radius:14px; background:#1F2023;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 40px 120px rgba(0,0,0,.6); overflow:hidden; }
+  .tabs { height:44px; display:flex; align-items:flex-end; padding:0 10px; gap:6px; background:#1F2023; }
+  .tab { height:36px; width:300px; background:#35363A; border-radius:10px 10px 0 0; display:flex; align-items:center; gap:10px; padding:0 12px; color:#E8EAED; font-size:14px; }
+  .tab .fav { width:16px; height:16px; }
+  .tab .x { margin-left:auto; color:#9AA0A6; font-size:14px; }
+  .plus { color:#9AA0A6; font-size:22px; margin:0 6px 6px; }
+  .winctl { margin-left:auto; display:flex; gap:26px; color:#C4C7C5; font-size:16px; padding:0 14px 10px; align-self:center; }
+  .bar { height:40px; background:#35363A; display:flex; align-items:center; gap:16px; padding:0 14px; color:#9AA0A6; font-size:16px; }
+  .url { flex:1; height:30px; border-radius:15px; background:#202124; display:flex; align-items:center; gap:10px; padding:0 14px; color:#E8EAED; font-size:14px; }
+  .url .lock { color:#9AA0A6; }
+  .exts { display:flex; gap:12px; align-items:center; }
+  .exts i { width:18px; height:18px; border-radius:5px; display:block; }
+  .page { position:absolute; left:0; top:84px; width:1040px; height:1100px; background:#000; }
+  body.mask { background:#000; }
+  body.mask > *:not(.m) { display:none; }
+  .m { display:none; position:absolute; left:0; top:0; width:1040px; height:1100px; background:#fff; border-radius:0 0 14px 14px; }
+  body.mask .m { display:block; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="vignette"></div>
+  <div class="handle">@halcyon.studio</div>
+  <div class="win">
+    <div class="tabs">
+      <div class="tab">
+        <svg class="fav" viewBox="0 0 32 32"><path d="M4 17a12 12 0 0 1 24 0z" fill="#FF4A1C"/><rect x="2" y="20" width="28" height="2.6" fill="#ECEAE4"/><rect x="7" y="24.6" width="18" height="2.6" fill="#ECEAE4"/><rect x="12" y="29.2" width="8" height="2.6" fill="#ECEAE4"/></svg>
+        <span>Halcyon — Motion &amp; Image Studio</span><span class="x">✕</span>
+      </div>
+      <span class="plus">+</span>
+      <div class="winctl"><span>—</span><span>☐</span><span>✕</span></div>
+    </div>
+    <div class="bar">
+      <span>←</span><span>→</span><span>↻</span>
+      <div class="url"><span class="lock">🔒︎</span>halcyon.studio</div>
+      <div class="exts">
+        <i style="background:conic-gradient(#FF5C8A,#FFD84D,#7CFF8F,#4DD4FF,#B18CFF,#FF5C8A)"></i>
+        <i style="background:#3B82F6"></i><i style="background:#5F6368"></i>
+      </div>
+    </div>
+    <div class="page"></div>
+  </div>
+  <div class="m"></div>
+  <script>
+    if (new URLSearchParams(location.search).get('mode') === 'mask') {
+      document.body.classList.add('mask');
+      document.documentElement.style.width = document.body.style.width = '1040px';
+      document.documentElement.style.height = document.body.style.height = '1100px';
+    }
+  </script>
+</body>
+</html>
